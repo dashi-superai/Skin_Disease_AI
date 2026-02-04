@@ -15,6 +15,7 @@ y_val = pickle.load(open('dir../after_aug/y_val', 'rb'))
 x_test = pickle.load(open('dir../after_aug/x_test', 'rb'))
 y_test = pickle.load(open('dir../after_aug/y_test', 'rb'))
 
+
 base_model = K.applications.Xception(include_top=False,
                                      weights='imagenet',
                                      input_tensor=None,
@@ -56,9 +57,10 @@ hist = model.fit(x_train, y_train, epochs=15, validation_data=(x_val, y_val), ba
 with open('dir../first/hist', 'wb') as file_pi:
     pickle.dump(hist.history, file_pi)
 
-
+# unfreeze the base model for fine-tuning
 base_model.trainable = True
 
+# compile the model with a lower learning rate for fine-tuning
 opt = Adam(learning_rate=0.00001)
 model.compile(loss='sparse_categorical_crossentropy',
               optimizer=opt,
